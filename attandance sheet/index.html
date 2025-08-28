@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Attendance Tracker</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .dashboard {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .card-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .time-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .input-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #34495e;
+        }
+        
+        select, input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        
+        button {
+            background: #4b6cb7;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        button:hover {
+            background: #3556a3;
+        }
+        
+        .attendance-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        
+        .attendance-table th, .attendance-table td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .attendance-table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            position: sticky;
+            top: 0;
+        }
+        
+        .attendance-table tr:hover {
+            background-color: #f1f7ff;
+        }
+        
+        .summary {
+            margin-top: 30px;
+        }
+        
+        .employee-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .employee-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid #4b6cb7;
+        }
+        
+        .employee-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .employee-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        .employee-data {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .data-item {
+            text-align: center;
+        }
+        
+        .data-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #4b6cb7;
+            margin: 5px 0;
+        }
+        
+        .data-label {
+            color: #7f8c8d;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .instructions {
+            background: #e1f5fe;
+            border-left: 4px solid #0288d1;
+            padding: 20px;
+            border-radius: 6px;
+            margin-top: 30px;
+        }
+        
+        .instructions h3 {
+            margin-bottom: 15px;
+            color: #0288d1;
+        }
+        
+        .instructions ol {
+            margin-left: 20px;
+        }
+        
+        .instructions li {
+            margin-bottom: 10px;
+        }
+        
+        .time-entry-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            position: relative;
+        }
+        
+        .step {
+            text-align: center;
+            flex: 1;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .step-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #4b6cb7;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        .step.active .step-circle {
+            background: #2ecc71;
+            box-shadow: 0 0 0 4px rgba(46, 204, 113, 0.3);
+        }
+        
+        .step-line {
+            position: absolute;
+            top: 25px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #ddd;
+            z-index: 1;
+        }
+        
+        .time-display {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .time-display div {
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .time-display span {
+            font-weight: 600;
+        }
+        
+        .manage-employees {
+            margin-top: 30px;
+            background: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #eee;
+        }
+        
+        .employee-list {
+            margin: 15px 0;
+        }
+        
+        .employee-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .employee-item:last-child {
+            border-bottom: none;
+        }
+        
+        @media (max-width: 1200px) {
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+            
+            .employee-summary {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+            
+            .attendance-table {
+                font-size: 12px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .time-inputs {
+                grid-template-columns: 1fr;
+            }
+            
+            .employee-data {
+                grid-template-columns: 1fr;
+            }
+            
+            .time-entry-steps {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .step-line {
+                display: none;
+            }
+            
+            .attendance-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .secondary-btn {
+            background: #95a5a6;
+        }
+        
+        .secondary-btn:hover {
+            background: #7f8c8d;
+        }
+        
+        .success-btn {
+            background: #27ae60;
+        }
+        
+        .success-btn:hover {
+            background: #219653;
+        }
+        
+        .total-summary {
+            background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%);
+            color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .total-item {
+            text-align: center;
+        }
+        
+        .total-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin: 5px 0;
+        }
+        
+        .total-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .step-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .step-button {
+            padding: 10px;
+        }
+        
+        .add-employee-form {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .add-employee-form input {
+            flex: 1;
+        }
+        
+        .table-container {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Employee Attendance Tracker</h1>
+            <p class="subtitle">Step-by-step time entry with automatic calculations</p>
+        </header>
+        
+        <div class="dashboard">
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-user-clock"></i> Record Attendance Step-by-Step</h2>
+                
+                <div class="time-entry-steps">
+                    <div class="step-line"></div>
+                    <div class="step active" id="step1">
+                        <div class="step-circle">1</div>
+                        <div>Login Time</div>
+                    </div>
+                    <div class="step" id="step2">
+                        <div class="step-circle">2</div>
+                        <div>Break Start</div>
+                    </div>
+                    <div class="step" id="step3">
+                        <div class="step-circle">3</div>
+                        <div>Break End</div>
+                    </div>
+                    <div class="step" id="step4">
+                        <div class="step-circle">4</div>
+                        <div>Logout Time</div>
+                    </div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="employee">Employee</label>
+                    <select id="employee">
+                        <option value="">Select Employee</option>
+                        <!-- Employees will be populated dynamically -->
+                    </select>
+                </div>
+                
+                <div class="input-group">
+                    <label for="date">Date</label>
+                    <input type="date" id="date">
+                </div>
+                
+                <div class="time-display">
+                    <div>Login Time: <span id="display-login">Not set</span></div>
+                    <div>Break Start: <span id="display-break-start">Not set</span></div>
+                    <div>Break End: <span id="display-break-end">Not set</span></div>
+                    <div>Logout Time: <span id="display-logout">Not set</span></div>
+                </div>
+                
+                <div class="input-group">
+                    <label for="time-input">Current Time</label>
+                    <input type="time" id="time-input">
+                </div>
+                
+                <div class="step-buttons">
+                    <button class="step-button" id="record-login"><i class="fas fa-sign-in-alt"></i> Record Login</button>
+                    <button class="step-button" id="record-break-start"><i class="fas fa-coffee"></i> Start Break</button>
+                    <button class="step-button" id="record-break-end"><i class="fas fa-redo"></i> End Break</button>
+                    <button class="step-button" id="record-logout"><i class="fas fa-sign-out-alt"></i> Record Logout</button>
+                </div>
+                
+                <button id="save-entry"><i class="fas fa-save"></i> Save Complete Entry</button>
+                
+                <div class="action-buttons">
+                    <button class="secondary-btn" id="clear-local"><i class="fas fa-trash"></i> Clear Data</button>
+                    <button class="success-btn" id="calculate-summary"><i class="fas fa-calculator"></i> Calculate Summary</button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2 class="card-title"><i class="fas fa-history"></i> Recent Entries</h2>
+                <div class="table-container">
+                    <table class="attendance-table">
+                        <thead>
+                            <tr>
+                                <th>Employee</th>
+                                <th>Date</th>
+                                <th>Login</th>
+                                <th>Break Start</th>
+                                <th>Break End</th>
+                                <th>Logout</th>
+                                <th>Hours</th>
+                                <th>Break</th>
+                            </tr>
+                        </thead>
+                        <tbody id="entries-table">
+                            <!-- Entries will be added here dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+        <div class="summary">
+            <h2 class="card-title"><i class="fas fa-chart-pie"></i> Monthly Summary</h2>
+            
+            <div class="total-summary">
+                <div class="total-item">
+                    <div class="total-label">Total Working Hours</div>
+                    <div class="total-value" id="total-hours">0h 0m</div>
+                </div>
+                
+                <div class="total-item">
+                    <div class="total-label">Average Hours/Day</div>
+                    <div class="total-value" id="avg-hours">0h 0m</div>
+                </div>
+                
+                <div class="total-item">
+                    <div class="total-label">Total Break Time</div>
+                    <div class="total-value" id="break-time">0h 0m</div>
+                </div>
+            </div>
+            
+            <h3 style="margin: 25px 0 15px 0; color: #2c3e50;">Employee Breakdown</h3>
+            <div class="employee-summary" id="employee-summary">
+                <!-- Employee summary cards will be added here dynamically -->
+            </div>
+        </div>
+        
+        <div class="manage-employees">
+            <h2 class="card-title"><i class="fas fa-users-cog"></i> Manage Employees</h2>
+            <p>Add or remove employees from the system. Changes will be reflected immediately.</p>
+            
+            <div class="employee-list" id="employee-list">
+                <!-- Employee list will be populated dynamically -->
+            </div>
+            
+            <div class="add-employee-form">
+                <input type="text" id="new-employee-name" placeholder="Enter new employee name">
+                <button id="add-employee"><i class="fas fa-plus"></i> Add Employee</button>
+            </div>
+            
+            <div class="instructions">
+                <h3><i class="fas fa-info-circle"></i> How to Modify Employees</h3>
+                <p>To add a new employee:</p>
+                <ol>
+                    <li>Type the employee's name in the input field above</li>
+                    <li>Click the "Add Employee" button</li>
+                </ol>
+                <p>To remove an employee:</p>
+                <ol>
+                    <li>Click the "Remove" button next to the employee's name</li>
+                    <li>Confirm the removal when prompted</li>
+                </ol>
+                <p><strong>Note:</strong> Removing an employee will not delete their historical attendance data.</p>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h3><i class="fas fa-info-circle"></i> How to Use This Tracker</h3>
+            <ol>
+                <li>Select your name and today's date</li>
+                <li>When you start work, set the current time and click "Record Login"</li>
+                <li>When you take a break, set the time and click "Start Break"</li>
+                <li>When you return from break, set the time and click "End Break"</li>
+                <li>When you finish work, set the time and click "Record Logout"</li>
+                <li>Click "Save Complete Entry" to save your attendance record</li>
+                <li>All data is stored in your browser's local storage</li>
+                <li>Click "Calculate Summary" to update monthly totals</li>
+            </ol>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set default date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('date').value = today;
+            
+            // Set default time to current time
+            updateCurrentTime();
+            setInterval(updateCurrentTime, 30000); // Update every 30 seconds
+            
+            // Initialize current entry object
+            let currentEntry = {
+                employee: '',
+                date: today,
+                loginTime: '',
+                breakStart: '',
+                breakEnd: '',
+                logoutTime: ''
+            };
+            
+            // Initialize employees
+            let employees = [];
+            
+            // Load employees from localStorage or set default
+            loadEmployees();
+            
+            // Load existing entries
+            loadEntries();
+            
+            // Add event listeners
+            document.getElementById('employee').addEventListener('change', function() {
+                currentEntry.employee = this.value;
+            });
+            
+            document.getElementById('date').addEventListener('change', function() {
+                currentEntry.date = this.value;
+            });
+            
+            document.getElementById('record-login').addEventListener('click', function() {
+                const time = document.getElementById('time-input').value;
+                if (!time) {
+                    alert('Please set a time first');
+                    return;
+                }
+                currentEntry.loginTime = time;
+                document.getElementById('display-login').textContent = time;
+                updateStep(2);
+            });
+            
+            document.getElementById('record-break-start').addEventListener('click', function() {
+                const time = document.getElementById('time-input').value;
+                if (!time) {
+                    alert('Please set a time first');
+                    return;
+                }
+                currentEntry.breakStart = time;
+                document.getElementById('display-break-start').textContent = time;
+                updateStep(3);
+            });
+            
+            document.getElementById('record-break-end').addEventListener('click', function() {
+                const time = document.getElementById('time-input').value;
+                if (!time) {
+                    alert('Please set a time first');
+                    return;
+                }
+                currentEntry.breakEnd = time;
+                document.getElementById('display-break-end').textContent = time;
+                updateStep(4);
+            });
+            
+            document.getElementById('record-logout').addEventListener('click', function() {
+                const time = document.getElementById('time-input').value;
+                if (!time) {
+                    alert('Please set a time first');
+                    return;
+                }
+                currentEntry.logoutTime = time;
+                document.getElementById('display-logout').textContent = time;
+            });
+            
+            document.getElementById('save-entry').addEventListener('click', function() {
+                if (!validateEntry(currentEntry)) {
+                    alert('Please complete all required fields: Employee, Login Time, and Logout Time');
+                    return;
+                }
+                
+                // Calculate working hours
+                const entry = calculateWorkingHours(currentEntry);
+                
+                // Save to local storage
+                saveEntry(entry);
+                
+                // Add to table
+                addEntryToTable(entry);
+                
+                // Reset current entry
+                resetCurrentEntry();
+                
+                // Recalculate summary
+                calculateSummary();
+            });
+            
+            document.getElementById('clear-local').addEventListener('click', clearLocalStorage);
+            document.getElementById('calculate-summary').addEventListener('click', calculateSummary);
+            
+            document.getElementById('add-employee').addEventListener('click', function() {
+                const newEmployee = document.getElementById('new-employee-name').value.trim();
+                if (newEmployee) {
+                    addEmployee(newEmployee);
+                    document.getElementById('new-employee-name').value = '';
+                } else {
+                    alert('Please enter an employee name');
+                }
+            });
+            
+            // Calculate initial summary
+            calculateSummary();
+            
+            function loadEmployees() {
+                const storedEmployees = localStorage.getItem('attendanceEmployees');
+                if (storedEmployees) {
+                    employees = JSON.parse(storedEmployees);
+                } else {
+                    // Default employees
+                    employees = ['Hassan', 'Ahsan', 'Waleed'];
+                    localStorage.setItem('attendanceEmployees', JSON.stringify(employees));
+                }
+                updateEmployeeDropdown();
+                updateEmployeeList();
+            }
+            
+            function updateEmployeeDropdown() {
+                const dropdown = document.getElementById('employee');
+                dropdown.innerHTML = '<option value="">Select Employee</option>';
+                
+                employees.forEach(employee => {
+                    const option = document.createElement('option');
+                    option.value = employee;
+                    option.textContent = employee;
+                    dropdown.appendChild(option);
+                });
+            }
+            
+            function updateEmployeeList() {
+                const employeeList = document.getElementById('employee-list');
+                employeeList.innerHTML = '';
+                
+                employees.forEach(employee => {
+                    const item = document.createElement('div');
+                    item.className = 'employee-item';
+                    item.innerHTML = `
+                        <span>${employee}</span>
+                        <button class="secondary-btn" data-employee="${employee}">Remove</button>
+                    `;
+                    employeeList.appendChild(item);
+                });
+                
+                // Add event listeners to remove buttons
+                document.querySelectorAll('#employee-list .secondary-btn').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const employeeToRemove = this.getAttribute('data-employee');
+                        removeEmployee(employeeToRemove);
+                    });
+                });
+            }
+            
+            function addEmployee(name) {
+                if (!employees.includes(name)) {
+                    employees.push(name);
+                    localStorage.setItem('attendanceEmployees', JSON.stringify(employees));
+                    updateEmployeeDropdown();
+                    updateEmployeeList();
+                } else {
+                    alert('Employee already exists');
+                }
+            }
+            
+            function removeEmployee(name) {
+                if (confirm(`Are you sure you want to remove ${name}? This will not delete their historical data.`)) {
+                    employees = employees.filter(emp => emp !== name);
+                    localStorage.setItem('attendanceEmployees', JSON.stringify(employees));
+                    updateEmployeeDropdown();
+                    updateEmployeeList();
+                }
+            }
+            
+            function updateCurrentTime() {
+                const now = new Date();
+                const hours = String(now.getHours()).padStart(2, '0');
+                const minutes = String(now.getMinutes()).padStart(2, '0');
+                document.getElementById('time-input').value = `${hours}:${minutes}`;
+            }
+            
+            function updateStep(stepNumber) {
+                // Reset all steps
+                document.querySelectorAll('.step').forEach(step => {
+                    step.classList.remove('active');
+                });
+                
+                // Activate current step and all previous steps
+                for (let i = 1; i <= stepNumber; i++) {
+                    document.getElementById('step' + i).classList.add('active');
+                }
+            }
+            
+            function validateEntry(entry) {
+                return entry.employee && entry.loginTime && entry.logoutTime;
+            }
+            
+            function calculateWorkingHours(entry) {
+                const date = entry.date;
+                
+                // Calculate working hours
+                const loginDateTime = new Date(`${date}T${entry.loginTime}`);
+                const logoutDateTime = new Date(`${date}T${entry.logoutTime}`);
+                
+                let totalMilliseconds = logoutDateTime - loginDateTime;
+                let breakMilliseconds = 0;
+                
+                // Calculate break time if provided
+                if (entry.breakStart && entry.breakEnd) {
+                    const breakStartTime = new Date(`${date}T${entry.breakStart}`);
+                    const breakEndTime = new Date(`${date}T${entry.breakEnd}`);
+                    
+                    if (breakEndTime > breakStartTime) {
+                        breakMilliseconds = breakEndTime - breakStartTime;
+                        totalMilliseconds -= breakMilliseconds;
+                    }
+                }
+                
+                // Convert to hours and minutes
+                const totalHours = Math.floor(totalMilliseconds / 3600000);
+                const totalMinutes = Math.floor((totalMilliseconds % 3600000) / 60000);
+                
+                const breakHours = Math.floor(breakMilliseconds / 3600000);
+                const breakMinutes = Math.floor((breakMilliseconds % 3600000) / 60000);
+                
+                // Create entry object
+                return {
+                    employee: entry.employee,
+                    date: entry.date,
+                    loginTime: entry.loginTime,
+                    logoutTime: entry.logoutTime,
+                    breakStart: entry.breakStart,
+                    breakEnd: entry.breakEnd,
+                    workingHours: `${totalHours}h ${totalMinutes}m`,
+                    breakTime: `${breakHours}h ${breakMinutes}m`,
+                    totalMinutes: totalMilliseconds / 60000,
+                    breakMinutes: breakMilliseconds / 60000
+                };
+            }
+            
+            function resetCurrentEntry() {
+                currentEntry = {
+                    employee: document.getElementById('employee').value,
+                    date: document.getElementById('date').value,
+                    loginTime: '',
+                    breakStart: '',
+                    breakEnd: '',
+                    logoutTime: ''
+                };
+                
+                document.getElementById('display-login').textContent = 'Not set';
+                document.getElementById('display-break-start').textContent = 'Not set';
+                document.getElementById('display-break-end').textContent = 'Not set';
+                document.getElementById('display-logout').textContent = 'Not set';
+                
+                updateStep(1);
+            }
+        });
+        
+        function saveEntry(entry) {
+            let entries = JSON.parse(localStorage.getItem('attendanceEntries')) || [];
+            entries.push(entry);
+            localStorage.setItem('attendanceEntries', JSON.stringify(entries));
+        }
+        
+        function loadEntries() {
+            const entries = JSON.parse(localStorage.getItem('attendanceEntries')) || [];
+            const table = document.getElementById('entries-table');
+            table.innerHTML = '';
+            
+            // Show only the 10 most recent entries
+            const recentEntries = entries.slice(-10);
+            
+            recentEntries.forEach(entry => {
+                addEntryToTable(entry);
+            });
+        }
+        
+        function addEntryToTable(entry) {
+            const table = document.getElementById('entries-table');
+            const row = document.createElement('tr');
+            
+            row.innerHTML = `
+                <td>${entry.employee}</td>
+                <td>${entry.date}</td>
+                <td>${entry.loginTime || '-'}</td>
+                <td>${entry.breakStart || '-'}</td>
+                <td>${entry.breakEnd || '-'}</td>
+                <td>${entry.logoutTime || '-'}</td>
+                <td>${entry.workingHours}</td>
+                <td>${entry.breakTime}</td>
+            `;
+            
+            table.appendChild(row);
+        }
+        
+        function clearLocalStorage() {
+            if (confirm('Are you sure you want to delete all attendance data? This cannot be undone.')) {
+                localStorage.removeItem('attendanceEntries');
+                document.getElementById('entries-table').innerHTML = '';
+                document.getElementById('employee-summary').innerHTML = '';
+                document.getElementById('total-hours').textContent = '0h 0m';
+                document.getElementById('avg-hours').textContent = '0h 0m';
+                document.getElementById('break-time').textContent = '0h 0m';
+            }
+        }
+        
+        function calculateSummary() {
+            const entries = JSON.parse(localStorage.getItem('attendanceEntries')) || [];
+            const employees = JSON.parse(localStorage.getItem('attendanceEmployees')) || [];
+            const now = new Date();
+            const currentMonth = now.getMonth();
+            const currentYear = now.getFullYear();
+            
+            let totalMinutes = 0;
+            let breakMinutes = 0;
+            let daysWorked = 0;
+            
+            // Initialize employee data
+            const employeeData = {};
+            employees.forEach(employee => {
+                employeeData[employee] = {
+                    totalMinutes: 0,
+                    breakMinutes: 0,
+                    daysWorked: 0
+                };
+            });
+            
+            // Process all entries
+            entries.forEach(entry => {
+                const entryDate = new Date(entry.date);
+                if (entryDate.getMonth() === currentMonth && entryDate.getFullYear() === currentYear) {
+                    totalMinutes += entry.totalMinutes;
+                    breakMinutes += entry.breakMinutes;
+                    daysWorked++;
+                    
+                    // Add to employee-specific data
+                    if (employeeData[entry.employee]) {
+                        employeeData[entry.employee].totalMinutes += entry.totalMinutes;
+                        employeeData[entry.employee].breakMinutes += entry.breakMinutes;
+                        employeeData[entry.employee].daysWorked++;
+                    }
+                }
+            });
+            
+            // Calculate totals
+            const totalHours = Math.floor(totalMinutes / 60);
+            const totalMins = Math.round(totalMinutes % 60);
+            
+            const avgMinutes = daysWorked > 0 ? totalMinutes / daysWorked : 0;
+            const avgHours = Math.floor(avgMinutes / 60);
+            const avgMins = Math.round(avgMinutes % 60);
+            
+            const breakHours = Math.floor(breakMinutes / 60);
+            const breakMins = Math.round(breakMinutes % 60);
+            
+            // Update summary
+            document.getElementById('total-hours').textContent = `${totalHours}h ${totalMins}m`;
+            document.getElementById('avg-hours').textContent = `${avgHours}h ${avgMins}m`;
+            document.getElementById('break-time').textContent = `${breakHours}h ${breakMins}m`;
+            
+            // Update employee summaries
+            updateEmployeeSummaries(employeeData);
+        }
+        
+        function updateEmployeeSummaries(employeeData) {
+            const summaryContainer = document.getElementById('employee-summary');
+            summaryContainer.innerHTML = '';
+            
+            const employees = JSON.parse(localStorage.getItem('attendanceEmployees')) || [];
+            
+            employees.forEach(employee => {
+                const data = employeeData[employee] || {
+                    totalMinutes: 0,
+                    breakMinutes: 0,
+                    daysWorked: 0
+                };
+                
+                // Calculate hours and minutes
+                const hours = Math.floor(data.totalMinutes / 60);
+                const mins = Math.round(data.totalMinutes % 60);
+                
+                const breakHours = Math.floor(data.breakMinutes / 60);
+                const breakMins = Math.round(data.breakMinutes % 60);
+                
+                // Calculate average per day
+                const avgMinutes = data.daysWorked > 0 ? data.totalMinutes / data.daysWorked : 0;
+                const avgHours = Math.floor(avgMinutes / 60);
+                const avgMins = Math.round(avgMinutes % 60);
+                
+                // Create employee card
+                const card = document.createElement('div');
+                card.className = 'employee-card';
+                
+                card.innerHTML = `
+                    <div class="employee-header">
+                        <div class="employee-name">${employee}</div>
+                        <div class="days-worked">${data.daysWorked} days</div>
+                    </div>
+                    <div class="employee-data">
+                        <div class="data-item">
+                            <div class="data-value">${hours}h ${mins}m</div>
+                            <div class="data-label">Total Hours</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="data-value">${avgHours}h ${avgMins}m</div>
+                            <div class="data-label">Average Per Day</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="data-value">${breakHours}h ${breakMins}m</div>
+                            <div class="data-label">Break Time</div>
+                        </div>
+                        <div class="data-item">
+                            <div class="data-value">${data.daysWorked}</div>
+                            <div class="data-label">Days Worked</div>
+                        </div>
+                    </div>
+                `;
+                
+                summaryContainer.appendChild(card);
+            });
+        }
+    </script>
+</body>
+</html>
